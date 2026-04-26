@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { api, fmtINR, fmtDate } from "../lib/api";
 import { Button } from "../components/ui/button";
-import { Printer, ArrowLeft, FileDown, Flame } from "lucide-react";
+import { Printer, ArrowLeft, FileDown, Flame, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 
 export default function Invoice() {
@@ -31,6 +31,29 @@ export default function Invoice() {
 
   const totalQty = bill.items.reduce((s, i) => s + Number(i.quantity), 0);
 
+  const shareWhatsApp = () => {
+    const lines = bill.items
+      .map((it) => `• ${it.name} × ${it.quantity} = ${fmtINR(it.line_total)}`)
+      .join("\n");
+    const msg =
+      `*Swastik Emporium · Moradabad*\n` +
+      `Invoice: ${bill.invoice_no}\n` +
+      `Customer: ${bill.customer_name}\n\n` +
+      `${lines}\n\n` +
+      `Subtotal: ${fmtINR(bill.subtotal)}\n` +
+      (bill.discount > 0 ? `Discount: -${fmtINR(bill.discount)}\n` : "") +
+      (bill.cgst_rate > 0 ? `CGST (${bill.cgst_rate}%): ${fmtINR(bill.cgst_amount)}\n` : "") +
+      (bill.sgst_rate > 0 ? `SGST (${bill.sgst_rate}%): ${fmtINR(bill.sgst_amount)}\n` : "") +
+      `*Total: ${fmtINR(bill.grand_total)}*\n` +
+      `Payment: ${bill.payment_mode}\n\n` +
+      `🙏 Thank you · Shubh Labh`;
+    const phone = (bill.customer_phone || "").replace(/\D/g, "");
+    const url = phone
+      ? `https://wa.me/${phone.length === 10 ? "91" + phone : phone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div className="bg-[#FAF9F6] min-h-[calc(100vh-68px)]" data-testid="invoice-page">
       <div className="no-print max-w-4xl mx-auto px-4 lg:px-6 pt-6 flex items-center justify-between">
@@ -42,6 +65,14 @@ export default function Invoice() {
           <ArrowLeft className="w-4 h-4 mr-1" /> Back
         </Button>
         <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={shareWhatsApp}
+            data-testid="invoice-whatsapp-btn"
+            className="text-emerald-700 border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
+          >
+            <MessageCircle className="w-4 h-4 mr-1" /> WhatsApp
+          </Button>
           <Button
             variant="outline"
             onClick={() => window.print()}

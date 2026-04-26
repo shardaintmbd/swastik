@@ -201,6 +201,18 @@ export default function POS() {
                   data-testid={`item-card-${it.id}`}
                   className="group text-left bg-white border border-[#E5E7EB] rounded-lg p-3 hover:border-amber-400 hover:bg-amber-50 active:scale-[0.98] transition-all duration-150"
                 >
+                  <div className="aspect-[4/3] w-full mb-2 rounded-md bg-amber-50 border border-amber-100 overflow-hidden flex items-center justify-center">
+                    {it.image_url ? (
+                      <img
+                        src={it.image_url}
+                        alt={it.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                      />
+                    ) : (
+                      <span className="text-3xl font-display text-amber-400">ॐ</span>
+                    )}
+                  </div>
                   <div className="text-[10px] uppercase tracking-wider text-amber-700 font-semibold">
                     {it.category}
                   </div>

@@ -30,6 +30,7 @@ const DEFAULT_FORM = {
   price: "",
   unit: "pcs",
   hsn: "",
+  image_url: "",
   active: true,
 };
 
@@ -89,6 +90,7 @@ export default function MenuAdmin() {
       price: Number(form.price),
       unit: form.unit,
       hsn: form.hsn || null,
+      image_url: form.image_url || null,
       active: form.active,
     };
     try {
@@ -218,6 +220,25 @@ export default function MenuAdmin() {
                 />
                 Active (visible in POS)
               </label>
+              <div>
+                <Label>Image URL <span className="text-[10px] text-gray-500 font-normal">(optional — paste any image link; file upload coming later)</span></Label>
+                <Input
+                  value={form.image_url}
+                  onChange={(e) => setForm({ ...form, image_url: e.target.value })}
+                  placeholder="https://…/photo.jpg"
+                  data-testid="form-image-url"
+                />
+                {form.image_url ? (
+                  <div className="mt-2 w-24 h-24 rounded-md border border-[#E5E7EB] overflow-hidden bg-amber-50">
+                    <img
+                      src={form.image_url}
+                      alt="Preview"
+                      className="w-full h-full object-cover"
+                      onError={(e) => { e.currentTarget.style.display = "none"; }}
+                    />
+                  </div>
+                ) : null}
+              </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setOpen(false)}>
@@ -264,6 +285,7 @@ export default function MenuAdmin() {
         <table className="w-full text-sm">
           <thead className="bg-[#FAF9F6] text-left text-xs uppercase tracking-wider text-gray-600">
             <tr>
+              <th className="py-3 px-4 w-14">Img</th>
               <th className="py-3 px-4">Item</th>
               <th className="py-3 px-4">Category</th>
               <th className="py-3 px-4">HSN</th>
@@ -276,7 +298,7 @@ export default function MenuAdmin() {
           <tbody>
             {items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="text-center py-12 text-gray-500">
+                <td colSpan={8} className="text-center py-12 text-gray-500">
                   No items.
                 </td>
               </tr>
@@ -287,6 +309,20 @@ export default function MenuAdmin() {
                   className="border-t border-[#F3F4F6] hover:bg-amber-50/40"
                   data-testid={`menu-row-${it.id}`}
                 >
+                  <td className="py-2 px-4">
+                    <div className="w-10 h-10 rounded-md bg-amber-50 border border-amber-100 overflow-hidden flex items-center justify-center">
+                      {it.image_url ? (
+                        <img
+                          src={it.image_url}
+                          alt={it.name}
+                          className="w-full h-full object-cover"
+                          onError={(e) => { e.currentTarget.style.display = "none"; }}
+                        />
+                      ) : (
+                        <span className="text-amber-400 font-display">ॐ</span>
+                      )}
+                    </div>
+                  </td>
                   <td className="py-3 px-4 font-medium text-gray-900">{it.name}</td>
                   <td className="py-3 px-4 text-gray-700">{it.category}</td>
                   <td className="py-3 px-4 font-mono text-xs text-gray-600">
