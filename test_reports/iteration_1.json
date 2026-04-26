@@ -1,0 +1,40 @@
+{
+  "summary": "End-to-end testing of Swastik Emporium Bill Generator. Backend: 17/17 pytest cases passed (menu CRUD, categories, bill creation with subtotal/discount/CGST/SGST math, invoice_no auto-increment SE/YYYY/NNNNN, list/search/get/delete bills, stats, error paths). Frontend: full flow validated via Playwright — POS item search/category filter/add-to-cart/qty/customer/discount/GST -> bill generation -> redirect to /invoice/:id; invoice page renders header, line items, totals (₹129.80 verified) and Print/PDF buttons; History page lists/searches/deletes bills; Menu admin page lists 35 seeded items, search, add-item dialog create + delete round trip works.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Menu admin Add/Edit Item dialog", "issues": ["Radix Dialog accessibility warning: DialogContent is missing aria-describedby / Description. Add a <DialogDescription> (can be visually hidden) inside DialogHeader to silence the warning and improve a11y."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Minor / optional) Add a DialogDescription inside the Menu add/edit dialog to satisfy Radix a11y warning."
+  ],
+  "critical_code_review_comments": [
+    "next_invoice_no() uses count_documents+1 which is not race-safe under concurrent POSTs and could mint duplicate invoice numbers; consider an atomic counter (findOneAndUpdate with $inc on a counters collection) before going to production.",
+    "Also non-race-safe: deleting a bill then creating a new one will reuse the deleted invoice number since count is recomputed each time. Consider tracking an incrementing sequence rather than count.",
+    "Backend uses deprecated FastAPI @app.on_event('startup'/'shutdown'); should migrate to lifespan context manager for newer FastAPI versions.",
+    "Frontend axios calls have no centralised error handling (only POS handles toast on error). Other pages will silently fail on network errors — consider a global axios interceptor.",
+    "Shop GSTIN / phone / email in Invoice header are placeholders ('+91-XXXXXXXXXX'). For a GST tax invoice, real GSTIN/PAN should be shown — currently no GSTIN field at all on the invoice.",
+    "MenuItemUpdate sends `null` for fields not provided after `model_dump()` so the helper `update = {k: v for k, v in payload.model_dump().items() if v is not None}` correctly filters; however boolean `active=False` would be kept (good) but explicitly setting active=False after model_dump still works — confirmed OK.",
+    "No pagination on /api/bills (limit defaults to 200). Acceptable for MVP but should be paginated for large histories."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (created)"
+  ],
+  "success_rate": {"backend": "100% (17/17)", "frontend": "100% of tested flows"},
+  "test_credentials": "N/A — app has no auth (per user choice)",
+  "seed_data_creation": "Backend auto-seeded 35 default pooja items on first startup (verified). One pre-existing smoke-test bill SE/2026/00001 was already in DB; tests created/cleaned up additional TEST_ bills and one TEST_UI_Item.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests live at /app/backend/tests/backend_test.py and can be re-run with `pytest backend/tests/ -v --junitxml=/app/test_reports/pytest/pytest_results.xml`. They self-clean TEST_ data. Public URL: https://pooja-invoice-maker.preview.emergentagent.com. App has no auth. Watch out: invoice numbering uses count_documents and is not race-safe; if concurrency tests are added, expect intermittent duplicate invoice_no.",
+  "rca of the issue": "No bugs reproduced. Only a non-blocking a11y warning (Radix DialogContent missing aria-describedby) and code-review notes on race-conditions in next_invoice_no()."
+}
