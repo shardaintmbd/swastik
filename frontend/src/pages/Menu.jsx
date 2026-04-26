@@ -6,6 +6,7 @@ import { Label } from "../components/ui/label";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -140,6 +141,9 @@ export default function MenuAdmin() {
               <DialogTitle className="font-display text-xl">
                 {form.id ? "Edit Item" : "Add Item"}
               </DialogTitle>
+              <DialogDescription>
+                Manage pooja item details — name, category, price, unit and HSN code.
+              </DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
               <div>
