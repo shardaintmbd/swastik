@@ -1,0 +1,117 @@
+{
+  "project_name": "Swastik Emporium POS",
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy)",
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": [400, 600, 800],
+      "usage": "Use for primary sections, invoice headers, and store name.",
+      "tracking": "tracking-tight",
+      "css_import": "@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');"
+    },
+    "body": {
+      "family": "IBM Plex Sans, sans-serif",
+      "weights": [400, 500, 600],
+      "usage": "Use for data tables, items lists, billing details.",
+      "tracking": "tracking-normal",
+      "css_import": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');"
+    },
+    "mono": {
+      "family": "JetBrains Mono, monospace",
+      "usage": "Use for SKU codes, invoice numbers, and raw pricing."
+    }
+  },
+  "colors": {
+    "background": {
+      "page": "#FAF9F6",
+      "surface": "#FFFFFF",
+      "overlay": "rgba(31, 41, 55, 0.4)"
+    },
+    "primary": {
+      "main": "#F59E0B",
+      "hover": "#D97706",
+      "active": "#B45309",
+      "text_on_primary": "#FFFFFF",
+      "tailwind_name": "amber"
+    },
+    "secondary": {
+      "main": "#EA580C",
+      "hover": "#C2410C",
+      "active": "#9A3412",
+      "tailwind_name": "orange"
+    },
+    "neutral": {
+      "text_main": "#1F2937",
+      "text_muted": "#4B5563",
+      "border": "#E5E7EB",
+      "divider": "#F3F4F6",
+      "tailwind_name": "gray"
+    },
+    "semantic": {
+      "success": "#10B981",
+      "error": "#EF4444",
+      "warning": "#F59E0B"
+    }
+  },
+  "layout_and_spacing": {
+    "global_strategy": "Control Room Grid - Dense, Data Correlation, Scanability. Optimized for desktop POS screens.",
+    "pos_structure": {
+      "container": "h-screen flex overflow-hidden bg-[#FAF9F6]",
+      "left_pane": "flex-1 flex flex-col h-full border-r border-[#E5E7EB] bg-[#FAF9F6] p-4 lg:p-6 overflow-y-auto",
+      "right_pane": "w-full md:w-[400px] lg:w-[450px] flex flex-col h-full bg-white shadow-[-4px_0_24px_rgba(0,0,0,0.02)] z-10 p-4 lg:p-6"
+    },
+    "item_grid": "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4",
+    "spacing_scale": "Use tight scale inside cards (p-2, p-3) and standard gaps (gap-4) for panels.",
+    "borders_and_radius": "Subtle roundness max 8px (rounded-lg). Use 1px solid borders (border-border) instead of shadows for flat, fast performance."
+  },
+  "components_strategy": {
+    "buttons": "Flat design. High contrast. Primary CTA (Generate Bill) must use primary color (#F59E0B) and be massive/unmissable.",
+    "inputs": "Shadcn UI inputs. Focus state must have ring-2 ring-[#F59E0B]. Solid borders.",
+    "tables": "Shadcn Table. Compact rows (py-2) for dense bill items. Striped rows (even:bg-[#FAF9F6]) to easily track items.",
+    "cards": "Avoid heavy shadows. Use border-collapse style layouts or clean 1px bordered divs with white background for menu items.",
+    "dialogs": "Use for 'Add Customer Details' or 'Print Preview'. Scrim must be backdrop-blur-sm bg-black/40."
+  },
+  "motion_and_interaction": {
+    "hover": "Instant visual feedback for fast typing/clicking. hover:bg-orange-50 for menu items.",
+    "active": "Scale down slightly (active:scale-[0.98]) for tactile feel on POS.",
+    "transitions": "Fast transitions: transition-all duration-150 ease-in-out."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure text over primary buttons is #FFFFFF.",
+    "testing": "All interactive elements MUST have data-testid attributes (e.g., data-testid='add-item-btn', data-testid='checkout-btn', data-testid='customer-name-input')."
+  },
+  "print_css_rules": {
+    "instructions": "Implement CSS @media print. Hide left pane, navigation, and all buttons. The right pane (Bill) should become 100% width, use pure black text on white background, remove shadows/borders, and format exactly like an A4 or thermal receipt invoice."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/37116934/pexels-photo-37116934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "background",
+        "description": "Traditional Ganesh puja setup - use as a subtle watermark or login screen background at low opacity (10%)."
+      },
+      {
+        "url": "https://images.pexels.com/photos/36802928/pexels-photo-36802928.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "header_accent",
+        "description": "Marigold garlands - can be used as a top border texture or store header imagery."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1676043967328-ab4a45fc2730?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwzfHxwb29qYSUyMGl0ZW1zJTIwYnJhc3MlMjB0aGFsaSUyMGluY2Vuc2UlMjBkaXdhbGl8ZW58MHx8fHwxNzc3MTkxNDc5fDA&ixlib=rb-4.1.0&q=85",
+        "category": "product_placeholder",
+        "description": "Vase with flowers - use as fallback thumbnail for items missing images."
+      }
+    ],
+    "icons_library": "lucide-react"
+  },
+  "instructions_to_main_agent": [
+    "Setup a React + Tailwind + Shadcn UI application.",
+    "Build a fast, dense POS interface using the 'Control Room Grid' strategy.",
+    "Implement a 2-pane layout: Left pane for searching and clicking pooja items, Right pane for active cart, customer details, and bill generation.",
+    "Theme strictly to the Organic & Earthy archetype. Use the provided Saffron/Marigold/Stone color hex codes. Do NOT use default blue or purple.",
+    "Use Outfit font for headings and IBM Plex Sans for body/data.",
+    "Implement the Print/PDF Invoice view using @media print CSS rules.",
+    "Ensure full CRUD is built for managing menu items.",
+    "Add 'data-testid' to every actionable item."
+  ]
+}
